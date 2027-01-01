@@ -1012,7 +1012,7 @@ function animMensch(e, dt) { // Spielfigur: Lauf, Schlag, Schuss, Sprung, Rolle 
   if (e.down) { M.tt = (M.tt || 0) + dt; misch(H, 'mensch', 'tot', M.tt * 1.6, Math.min(1, M.tt * 6), false); } else M.tt = 0; if (S.mode === 'done') misch(H, 'mensch', 'tanz', t);
   anwenden(M.F, H); M.hand.rotation.set(1.57 * (1 - gs) + .2 * gs, 0, 1.45 * gs);
   M.bt = e.thr > 0 && !FERN[e.b.t].wurf ? .55 : Math.max(0, (M.bt || 0) - dt); M.wz = zu(M.wz || 0, M.bt > 0 && !M.hs && !e.down && !M.ro ? 1 : 0, dt * 18); if (M.wz > .01) { const w = M.wz, z = e.thr > .1 ? 0 : 1; richte(K['Shoulder.L'], 0, 0, 0, w); richte(K['UpperArm.L'], 0, -1.35, .05, w); richte(K['LowerArm.L'], 0, -.12, 0, w); richte(K['Hand.L'], 0, 0, 0, w); richte(K['Shoulder.R'], 0, 0, 0, w); richte(K['UpperArm.R'], 0, .35 - z * .1, -.08, w); richte(K['LowerArm.R'], 0, 2.25 + z * .1, 0, w); }
-  const zeigt = M.wz > .3; M.hand2.visible = zeigt; M.ruecken.visible = !zeigt && !wirft; M.hand3.visible = !!wirft && M.hs && M.hs.t < .16; M.hand.visible = !wirft && (!zeigt || !!M.hs);
+  const zeigt = M.wz > .3; M.hand2.visible = zeigt; M.ruecken.visible = !zeigt && !wirft; M.hand3.visible = !!wirft && M.hs && M.hs.t < .16; M.hand.visible = S.mode !== 'title' && !wirft && (!zeigt || !!M.hs);
   e.sq = (e.sq || 0) * Math.max(0, 1 - dt * 9); R.scale.set(1 - e.sq * .4, 1 + e.sq * .8, 1 - e.sq * .4); if (S.mode !== 'done') K.Head.rotation.y += Math.sin(t * .8 + e.id) * .14 * (1 - M.wl); M.g.visible = !(e.inv > 0 && !e.down && Math.sin(t * 40) > .3);
 }
 function animTier(e, dt) { // Lasko mit echten Hundebewegungen, Hoppel hüpft
